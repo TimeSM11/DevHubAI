@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevHub AI - CRM для девелопмента</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            background: #ffffff;
+            border-right: 1px solid #e5e5e7;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            padding: 0 20px 30px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #0071e3;
+            border-bottom: 1px solid #e5e5e7;
+        }
+
+        .nav {
+            flex: 1;
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: #6e6e73;
+        }
+
+        .nav-item:hover {
+            background: #f5f5f7;
+            color: #1d1d1f;
+        }
+
+        .nav-item.active {
+            background: #e8f4ff;
+            color: #0071e3;
+            font-weight: 500;
+        }
+
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #6e6e73;
+            font-size: 14px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #e5e5e7;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 14px;
+            color: #6e6e73;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            color: #1d1d1f;
+        }
+
+        .tab.active {
+            color: #0071e3;
+            border-bottom-color: #0071e3;
+            font-weight: 500;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e5e5e7;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge.hot {
+            background: #ff3b30;
+            color: white;
+        }
+
+        .badge.warm {
+            background: #ff9500;
+            color: white;
+        }
+
+        .badge.cold {
+            background: #e5e5e7;
+            color: #6e6e73;
+        }
+
+        .badge.success {
+            background: #34c759;
+            color: white;
+        }
+
+        /* Chat Interface */
+        .chat-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+            height: 600px;
+        }
+
+        .chat-list {
+            background: white;
+            border-radius: 12px;
+            overflow-y: auto;
+            border: 1px solid #e5e5e7;
+        }
+
+        .chat-item {
+            padding: 16px;
+            border-bottom: 1px solid #e5e5e7;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .chat-item:hover {
+            background: #f5f5f7;
+        }
+
+        .chat-item.active {
+            background: #e8f4ff;
+        }
+
+        .chat-name {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-preview {
+            font-size: 13px;
+            color: #6e6e73;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .chat-channel {
+            font-size: 11px;
+            color: #0071e3;
+            font-weight: 500;
+        }
+
+        .chat-window {
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e5e5e7;
+        }
+
+        .chat-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #e5e5e7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-client-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0071e3, #00c6fb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+        }
+
+        .message.incoming {
+            background: #e5e5e7;
+            align-self: flex-start;
+        }
+
+        .message.outgoing {
+            background: #0071e3;
+            color: white;
+            align-self: flex-end;
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: #6e6e73;
+            margin-top: 4px;
+        }
+
+        .chat-input {
+            padding: 16px 20px;
+            border-top: 1px solid #e5e5e7;
+            display: flex;
+            gap: 12px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 1px solid #e5e5e7;
+            border-radius: 20px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .chat-input input:focus {
+            border-color: #0071e3;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #0071e3;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0077ed;
+        }
+
+        /* Analytics Dashboard */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #e5e5e7;
+        }
+
+        .metric-value {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 8px 0;
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: #6e6e73;
+            margin-bottom: 8px;
+        }
+
+        .metric-change {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .metric-change.positive {
+            color: #34c759;
+        }
+
+        .metric-change.negative {
+            color: #ff3b30;
+        }
+
+        /* Chart Placeholder */
+        .chart {
+            height: 300px;
+            background: linear-gradient(180deg, #e8f4ff 0%, #ffffff 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6e6e73;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        /* Lead List */
+        .lead-list {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e5e5e7;
+        }
+
+        .lead-item {
+            padding: 16px 20px;
+            border-bottom: 1px solid #e5e5e7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .lead-item:hover {
+            background: #f5f5f7;
+        }
+
+        .lead-item:last-child {
+            border-bottom: none;
+        }
+
+        .lead-info {
+            flex: 1;
+        }
+
+        .lead-name {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .lead-details {
+            font-size: 13px;
+            color: #6e6e73;
+        }
+
+        .lead-score {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .score-bar {
+            width: 80px;
+            height: 6px;
+            background: #e5e5e7;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .score-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #34c759, #30d158);
+            border-radius: 3px;
+        }
+
+        /* Integration Status */
+        .integration-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 16px;
+        }
+
+        .integration-item {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #e5e5e7;
+            transition: all 0.2s;
+        }
+
+        .integration-item:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .integration-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 12px;
+            background: #f5f5f7;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .integration-name {
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .integration-status {
+            font-size: 11px;
+            color: #34c759;
+            font-weight: 500;
+        }
+
+        /* Property Card */
+        .property-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e5e5e7;
+        }
+
+        .property-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        .property-info {
+            padding: 20px;
+        }
+
+        .property-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .property-details {
+            font-size: 13px;
+            color: #6e6e73;
+            margin-bottom: 12px;
+        }
+
+        .property-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0071e3;
+            margin-bottom: 4px;
+        }
+
+        .property-prediction {
+            font-size: 12px;
+            color: #34c759;
+            font-weight: 500;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .chat-container {
+                grid-template-columns: 1fr;
+            }
+            .chat-list {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+            }
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">DevHub AI</div>
+            <nav class="nav">
+                <div class="nav-item active" data-section="dashboard">
+                    <div class="nav-icon">📊</div>
+                    <span>Дашборд</span>
+                </div>
+                <div class="nav-item" data-section="omnichannel">
+                    <div class="nav-icon">💬</div>
+                    <span>Омниканал</span>
+                </div>
+                <div class="nav-item" data-section="analytics">
+                    <div class="nav-icon">📈</div>
+                    <span>Аналитика AI</span>
+                </div>
+                <div class="nav-item" data-section="integrations">
+                    <div class="nav-icon">🔗</div>
+                    <span>Интеграции</span>
+                </div>
+                <div class="nav-item" data-section="properties">
+                    <div class="nav-icon">🏢</div>
+                    <span>Объекты</span>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="section active">
+                <div class="header">
+                    <h1>Добро пожаловать в DevHub AI</h1>
+                    <p>Обзор активности за сегодня</p>
+                </div>
+
+                <div class="metrics">
+                    <div class="metric-card">
+                        <div class="metric-label">Новые лиды</div>
+                        <div class="metric-value">47</div>
+                        <div class="metric-change positive">↑ 23% к вчера</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Активные диалоги</div>
+                        <div class="metric-value">128</div>
+                        <div class="metric-change positive">↑ 12% к вчера</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Сделки в работе</div>
+                        <div class="metric-value">34</div>
+                        <div class="metric-change negative">↓ 5% к вчера</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Конверсия</div>
+                        <div class="metric-value">18.5%</div>
+                        <div class="metric-change positive">↑ 3.2% к прошлой неделе</div>
+                    </div>
+                </div>
+
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Горячие лиды</div>
+                            <div class="badge hot">AI Score</div>
+                        </div>
+                        <div class="lead-list">
+                            <div class="lead-item">
+                                <div class="lead-info">
+                                    <div class="lead-name">Анна Петрова</div>
+                                    <div class="lead-details">3-комн, Приморский район</div>
+                                </div>
+                                <div class="lead-score">
+                                    <div class="score-bar">
+                                        <div class="score-fill" style="width: 92%"></div>
+                                    </div>
+                                    <span>92</span>
+                                </div>
+                            </div>
+                            <div class="lead-item">
+                                <div class="lead-info">
+                                    <div class="lead-name">Дмитрий Иванов</div>
+                                    <div class="lead-details">2-комн, Центр</div>
+                                </div>
+                                <div class="lead-score">
+                                    <div class="score-bar">
+                                        <div class="score-fill" style="width: 88%"></div>
+                                    </div>
+                                    <span>88</span>
+                                </div>
+                            </div>
+                            <div class="lead-item">
+                                <div class="lead-info">
+                                    <div class="lead-name">Елена Смирнова</div>
+                                    <div class="lead-details">1-комн, Василеостровский</div>
+                                </div>
+                                <div class="lead-score">
+                                    <div class="score-bar">
+                                        <div class="score-fill" style="width: 85%"></div>
+                                    </div>
+                                    <span>85</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Активность по каналам</div>
+                        </div>
+                        <div style="padding: 20px 0;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+                                <span style="font-size: 14px; color: #6e6e73;">WhatsApp</span>
+                                <span style="font-size: 14px; font-weight: 600;">52 диалога</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+                                <span style="font-size: 14px; color: #6e6e73;">Telegram</span>
+                                <span style="font-size: 14px; font-weight: 600;">38 диалогов</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+                                <span style="font-size: 14px; color: #6e6e73;">Email</span>
+                                <span style="font-size: 14px; font-weight: 600;">24 письма</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="font-size: 14px; color: #6e6e73;">Звонки</span>
+                                <span style="font-size: 14px; font-weight: 600;">14 звонков</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Omnichannel Section -->
+            <div id="omnichannel" class="section">
+                <div class="header">
+                    <h1>Омниканальный чат</h1>
+                    <p>Все каналы коммуникации в одном окне</p>
+                </div>
+
+                <div class="chat-container">
+                    <div class="chat-list">
+                        <div class="chat-item active">
+                            <div class="chat-name">
+                                <span>Анна Петрова</span>
+                                <span class="chat-channel">WhatsApp</span>
+                            </div>
+                            <div class="chat-preview">Интересует 3-комнатная квартира...</div>
+                        </div>
+                        <div class="chat-item">
+                            <div class="chat-name">
+                                <span>Дмитрий Иванов</span>
+                                <span class="chat-channel">Telegram</span>
+                            </div>
+                            <div class="chat-preview">Когда можно посмотреть объект?</div>
+                        </div>
+                        <div class="chat-item">
+                            <div class="chat-name">
+                                <span>Елена Смирнова</span>
+                                <span class="chat-channel">Email</span>
+                            </div>
+                            <div class="chat-preview">Спасибо за презентацию!</div>
+                        </div>
+                        <div class="chat-item">
+                            <div class="chat-name">
+                                <span>Михаил Козлов</span>
+                                <span class="chat-channel">Звонок</span>
+                            </div>
+                            <div class="chat-preview">Пропущенный звонок</div>
+                        </div>
+                        <div class="chat-item">
+                            <div class="chat-name">
+                                <span>Ольга Морозова</span>
+                                <span class="chat-channel">WhatsApp</span>
+                            </div>
+                            <div class="chat-preview">Какие условия по ипотеке?</div>
+                        </div>
+                    </div>
+
+                    <div class="chat-window">
+                        <div class="chat-header">
+                            <div class="chat-client-info">
+                                <div class="avatar">АП</div>
+                                <div>
+                                    <div style="font-weight: 600; font-size: 14px;">Анна Петрова</div>
+                                    <div style="font-size: 12px; color: #6e6e73;">WhatsApp • AI Score: 92</div>
+                                </div>
+                            </div>
+                            <div class="badge hot">Горячий лид</div>
+                        </div>
+
+                        <div class="chat-messages">
+                            <div class="message incoming">
+                                Здравствуйте! Интересует 3-комнатная квартира в Приморском районе
+                                <div class="message-time">14:23</div>
+                            </div>
+                            <div class="message outgoing">
+                                Добрый день, Анна! Рад помочь. У нас есть отличные варианты в новом ЖК "Северная звезда". Когда вам будет удобно посмотреть?
+                                <div class="message-time" style="color: rgba(255,255,255,0.7);">14:25</div>
+                            </div>
+                            <div class="message incoming">
+                                А какая цена? И есть ли парковка?
+                                <div class="message-time">14:27</div>
+                            </div>
+                            <div class="message outgoing">
+                                Цены от 12.5 млн ₽ за 3-комнатные квартиры. Подземная парковка включена. Отправлю вам презентацию на email?
+                                <div class="message-time" style="color: rgba(255,255,255,0.7);">14:28</div>
+                            </div>
+                            <div class="message incoming">
+                                Да, пожалуйста!
+                                <div class="message-time">14:30</div>
+                            </div>
+                            <div style="padding: 12px 16px; background: #e8f4ff; border-radius: 8px; font-size: 13px; color: #0071e3;">
+                                💡 <strong>AI-подсказка:</strong> Клиент показывает высокий интерес. Рекомендуем предложить просмотр на этой неделе и рассказать об акции "Раннее бронирование".
+                            </div>
+                        </div>
+
+                        <div class="chat-input">
+                            <input type="text" placeholder="Напишите сообщение...">
+                            <button class="btn btn-primary">Отправить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div id="analytics" class="section">
+                <div class="header">
+                    <h1>AI-Аналитика и прогнозы</h1>
+                    <p>Умные инсайты для принятия решений</p>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" data-tab="forecast">Прогноз продаж</button>
+                    <button class="tab" data-tab="pricing">Ценообразование</button>
+                    <button class="tab" data-tab="leads">Скоринг лидов</button>
+                </div>
+
+                <div id="forecast" class="tab-content active">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Прогноз продаж на Q1 2025</div>
+                            <div class="badge success">Точность 87%</div>
+                        </div>
+                        <div class="chart">📊 График прогноза продаж (визуализация)</div>
+                        <div style="margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                            <div>
+                                <div style="font-size: 13px; color: #6e6e73; margin-bottom: 4px;">Прогноз продаж</div>
+                                <div style="font-size: 24px; font-weight: 700;">234 кв.</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 13px; color: #6e6e73; margin-bottom: 4px;">Выручка</div>
+                                <div style="font-size: 24px; font-weight: 700;">3.2 млрд ₽</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 13px; color: #6e6e73; margin-bottom: 4px;">Средний срок продажи</div>
+                                <div style="font-size: 24px; font-weight: 700;">5.2 мес</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="pricing" class="tab-content">
+                    <div class="grid">
+                        <div class="property-card">
+                            <div class="property-image">🏢 Фото квартиры</div>
+                            <div class="property-info">
+                                <div class="property-title">3-комн, 78 м², 12 этаж</div>
+                                <div class="property-details">ЖК "Северная звезда", Приморский р-н</div>
+                                <div class="property-price">12.8 млн ₽</div>
+                                <div class="property-prediction">
+                                    AI рекомендует: снизить на 3% для ускорения продажи
+                                </div>
+                            </div>
+                        </div>
+                        <div class="property-card">
+                            <div class="property-image">🏢 Фото квартиры</div>
+                            <div class="property-info">
+                                <div class="property-title">2-комн, 56 м², 5 этаж</div>
+                                <div class="property-details">ЖК "Морской", Василеостровский р-н</div>
+                                <div class="property-price">9.2 млн ₽</div>
+                                <div class="property-prediction">
+                                    AI рекомендует: оптимальная цена, спрос высокий
+                                </div>
+                            </div>
+                        </div>
+                        <div class="property-card">
+                            <div class="property-image">🏢 Фото квартиры</div>
+                            <div class="property-info">
+                                <div class="property-title">1-комн, 42 м², 8 этаж</div>
+                                <div class="property-details">ЖК "Центральный", Центр</div>
+                                <div class="property-price">7.5 млн ₽</div>
+                                <div class="property-prediction">
+                                    AI рекомендует: повысить на 5%, спрос превышает предложение
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="leads" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">AI-скоринг лидов</div>
+                        </div>
+                        <div class="lead-list">
+                            <div class="lead-item">
+                                <div class="lead-info">
+                                    <div class="lead-name">Анна Петрова</div>
+                                    <div class="lead-details">3 просмотра объектов • 4 сообщения • Готова к показу</div>
+                                </div>
+                                <div class="lead-score">
+                                    <div class="score-bar" style="width: 100px;">
+                                        <div class="score-fill" style="width: 92%"></div>
+                                    </div>
+                                    <span style="font-weight: 600;">92/100</span>
+                                </div>
+                            </div>
+                            <div class="lead-item">
+                                <div class="lead-info">
+                                    <div class="lead-name">Дмитрий Иванов</div>
+                                    <div class="lead-details">5 просмотров • 2 сообщения • Сравнивает варианты</div>
+                                </div>
+                                <div class="lead-score">
+                                    <div class="score-bar" style="width: 100px;">
+                                        <div class="score-fill" style="width: 88%"></div>
+                                    </div>
+                                    <span style="font-weight: 600;">88/100</span>
+                                </div>
+                            </div>
+                            <div class="lead-item">
+                                <div class="lead-info">
+                                    <div class="lead-name">Елена Смирнова</div>
+                                    <div class="lead-details">1 просмотр • 7 сообщений • Активный интерес</div>
+                                </div>
+                                <div class="lead-score">
+                                    <div class="score-bar" style="width: 100px;">
+                                        <div class="score-fill" style="width: 85%"></div>
+                                    </div>
+                                    <span style="font-weight: 600;">85/100</span>
+                                </div>
+                            </div>
+                            <div class="lead-item">
+                                <div class="lead-info">
+                                    <div class="lead-name">Михаил Козлов</div>
+                                    <div class="lead-details">2 просмотра • 1 сообщение • Уточняет детали</div>
+                                </div>
+                                <div class="lead-score">
+                                    <div class="score-bar" style="width: 100px;">
+                                        <div class="score-fill" style="width: 72%"></div>
+                                    </div>
+                                    <span style="font-weight: 600;">72/100</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Integrations Section -->
+            <div id="integrations" class="section">
+                <div class="header">
+                    <h1>Интеграции</h1>
+                    <p>Связь со всеми системами вашей компании</p>
+                </div>
+
+                <div class="integration-grid">
+                    <div class="integration-item">
+                        <div class="integration-icon">📊</div>
+                        <div class="integration-name">1С</div>
+                        <div class="integration-status">✓ Подключено</div>
+                    </div>
+                    <div class="integration-item">
+                        <div class="integration-icon">💬</div>
+                        <div class="integration-name">WhatsApp</div>
+                        <div class="integration-status">✓ Подключено</div>
+                    </div>
+                    <div class="integration-item">
+                        <div class="integration-icon">✈️</div>
+                        <div class="integration-name">Telegram</div>
+                        <div class="integration-status">✓ Подключено</div>
+                    </div>
+                    <div class="integration-item">
+                        <div class="integration-icon">📧</div>
+                        <div class="integration-name">Email</div>
+                        <div class="integration-status">✓ Подключено</div>
+                    </div>
+                    <div class="integration-item">
+                        <div class="integration-icon">📞</div>
+                        <div class="integration-name">Телефония</div>
+                        <div class="integration-status">✓ Подключено</div>
+                    </div>
+                    <div class="integration-item">
+                        <div class="integration-icon">📈</div>
+                        <div class="integration-name">Яндекс.Метрика</div>
+                        <div class="integration-status">✓ Подключено</div>
+                    </div>
+                    <div class="integration-item">
+                        <div class="integration-icon">💳</div>
+                        <div class="integration-name">Сбербанк</div>
+                        <div class="integration-status">✓ Подключено</div>
+                    </div>
+                    <div class="integration-item">
+                        <div class="integration-icon">🏢</div>
+                        <div class="integration-name">ЦИАН</div>
+                        <div class="integration-status">✓ Подключено</div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 30px;">
+                    <div class="card-header">
+                        <div class="card-title">Статус синхронизации</div>
+                    </div>
+                    <div style="padding: 20px 0;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 16px; align-items: center;">
+                            <span style="font-size: 14px;">1С → DevHub AI</span>
+                            <span style="font-size: 12px; color: #34c759; font-weight: 500;">Синхронизировано 2 мин назад</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 16px; align-items: center;">
+                            <span style="font-size: 14px;">Базы объектов → DevHub AI</span>
+                            <span style="font-size: 12px; color: #34c759; font-weight: 500;">Синхронизировано 5 мин назад</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 16px; align-items: center;">
+                            <span style="font-size: 14px;">WhatsApp → DevHub AI</span>
+                            <span style="font-size: 12px; color: #34c759; font-weight: 500;">Онлайн</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 14px;">Яндекс.Метрика → DevHub AI</span>
+                            <span style="font-size: 12px; color: #34c759; font-weight: 500;">Синхронизировано 1 час назад</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Properties Section -->
+            <div id="properties" class="section">
+                <div class="header">
+                    <h1>Объекты недвижимости</h1>
+                    <p>Управление портфелем квартир</p>
+                </div>
+
+                <div class="grid">
+                    <div class="property-card">
+                        <div class="property-image">🏢 ЖК "Северная звезда"</div>
+                        <div class="property-info">
+                            <div class="property-title">3-комн, 78 м², 12/25 этаж</div>
+                            <div class="property-details">Приморский р-н • Сдача Q4 2024</div>
+                            <div class="property-price">12.8 млн ₽</div>
+                            <div class="property-prediction">
+                                <div class="badge warm">3 просмотра</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="property-card">
+                        <div class="property-image">🏢 ЖК "Морской"</div>
+                        <div class="property-info">
+                            <div class="property-title">2-комн, 56 м², 5/18 этаж</div>
+                            <div class="property-details">Василеостровский р-н • Сдача Q2 2025</div>
+                            <div class="property-price">9.2 млн ₽</div>
+                            <div class="property-prediction">
+                                <div class="badge hot">7 просмотров</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="property-card">
+                        <div class="property-image">🏢 ЖК "Центральный"</div>
+                        <div class="property-info">
+                            <div class="property-title">1-комн, 42 м², 8/16 этаж</div>
+                            <div class="property-details">Центральный р-н • Сдача Q1 2025</div>
+                            <div class="property-price">7.5 млн ₽</div>
+                            <div class="property-prediction">
+                                <div class="badge hot">12 просмотров</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="property-card">
+                        <div class="property-image">🏢 ЖК "Парковый"</div>
+                        <div class="property-info">
+                            <div class="property-title">3-комн, 85 м², 3/12 этаж</div>
+                            <div class="property-details">Московский р-н • Сдача Q3 2024</div>
+                            <div class="property-price">11.2 млн ₽</div>
+                            <div class="property-prediction">
+                                <div class="badge cold">1 просмотр</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="property-card">
+                        <div class="property-image">🏢 ЖК "Riverside"</div>
+                        <div class="property-info">
+                            <div class="property-title">2-комн, 62 м², 15/20 этаж</div>
+                            <div class="property-details">Петроградский р-н • Сдача Q1 2025</div>
+                            <div class="property-price">13.5 млн ₽</div>
+                            <div class="property-prediction">
+                                <div class="badge warm">5 просмотров</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="property-card">
+                        <div class="property-image">🏢 ЖК "Green Park"</div>
+                        <div class="property-info">
+                            <div class="property-title">1-комн, 38 м², 7/14 этаж</div>
+                            <div class="property-details">Выборгский р-н • Сдача Q2 2025</div>
+                            <div class="property-price">6.8 млн ₽</div>
+                            <div class="property-prediction">
+                                <div class="badge warm">4 просмотра</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('.section');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const sectionId = item.dataset.section;
+                
+                navItems.forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+                
+                sections.forEach(section => section.classList.remove('active'));
+                document.getElementById(sectionId).classList.add('active');
+            });
+        });
+
+        // Tabs
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.dataset.tab;
+                
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                tabContents.forEach(content => content.classList.remove('active'));
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Chat interactions
+        const chatItems = document.querySelectorAll('.chat-item');
+        chatItems.forEach(item => {
+            item.addEventListener('click', () => {
+                chatItems.forEach(chat => chat.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+
+        // Send message
+        const chatInput = document.querySelector('.chat-input input');
+        const sendButton = document.querySelector('.chat-input .btn');
+        const messagesContainer = document.querySelector('.chat-messages');
+
+        if (sendButton) {
+            sendButton.addEventListener('click', () => {
+                if (chatInput.value.trim()) {
+                    const message = document.createElement('div');
+                    message.className = 'message outgoing';
+                    message.innerHTML = `
+                        ${chatInput.value}
+                        <div class="message-time" style="color: rgba(255,255,255,0.7);">${new Date().toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit'})}</div>
+                    `;
+                    messagesContainer.appendChild(message);
+                    chatInput.value = '';
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }
+            });
+
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendButton.click();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
